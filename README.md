@@ -1,6 +1,6 @@
 # Homebrew Tap for `pgveil`
 
-Official Homebrew formulas for **[pgveil](https://github.com/duhanguler/pgveil)** — Zero-Trust PostgreSQL Wire-Protocol Dynamic PII Masking & AI-Agent SQL Firewall Proxy.
+Homebrew formulas for [pgveil](https://github.com/duhanguler/pgveil), a PostgreSQL wire-protocol proxy, AST SQL firewall, virtual RLS rewriter, PII masker, and MCP server in Go.
 
 ## Install
 
@@ -21,13 +21,16 @@ brew install pgveil
 # Verify install
 pgveil version
 
-# Audit any live PostgreSQL database for exposed PII columns
+# Run the in-memory PostgreSQL sandbox + web console (:8088)
+pgveil demo
+
+# Scan a live PostgreSQL database for PII columns
 pgveil discover --dsn "postgres://user:pass@localhost:5432/mydb"
 
-# Run the wire proxy (:6432) & embedded Workbench UI (:8088)
+# Start the wire proxy (:6432) and web console (:8088)
 pgveil serve --config pgveil.yaml
 
-# Run the zero-Node.js native MCP stdio server for Claude Desktop / Cursor
+# Start the native MCP stdio server for Claude Desktop or Cursor
 pgveil mcp --config pgveil.yaml --profile ai_agent
 ```
 
