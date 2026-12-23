@@ -1,10 +1,17 @@
-# Homebrew Tap for `pgveil`
+# Homebrew Tap
 
-Homebrew formulas for [pgveil](https://github.com/duhanguler/pgveil), a PostgreSQL wire-protocol proxy, AST SQL firewall, virtual RLS rewriter, PII masker, and MCP server in Go.
+Homebrew formulas maintained by Duhan Guler:
+
+- **`kernid`**: Offline-first EU CRA SBOM, ELF/DWARF reachability VEX, and vulnerability CLI ([kernid.com/cli](https://kernid.com/cli/))
+- **`pgveil`**: Zero-trust PostgreSQL wire-protocol PII masking, Virtual RLS, and AI-agent SQL firewall proxy ([github.com/duhanguler/pgveil](https://github.com/duhanguler/pgveil))
 
 ## Install
 
 ```bash
+# KernID CLI (macOS arm64/amd64, Linux arm64/amd64)
+brew install duhanguler/tap/kernid
+
+# pgveil
 brew install duhanguler/tap/pgveil
 ```
 
@@ -12,30 +19,12 @@ Or tap first:
 
 ```bash
 brew tap duhanguler/tap
+brew install kernid
 brew install pgveil
-```
-
-## Quick Usage
-
-```bash
-# Verify install
-pgveil version
-
-# Run the in-memory PostgreSQL sandbox + web console (:8088)
-pgveil demo
-
-# Scan a live PostgreSQL database for PII columns
-pgveil discover --dsn "postgres://user:pass@localhost:5432/mydb"
-
-# Start the wire proxy (:6432) and web console (:8088)
-pgveil serve --config pgveil.yaml
-
-# Start the native MCP stdio server for Claude Desktop or Cursor
-pgveil mcp --config pgveil.yaml --profile ai_agent
 ```
 
 ## Upgrade
 
 ```bash
-brew update && brew upgrade pgveil
+brew update && brew upgrade kernid
 ```
